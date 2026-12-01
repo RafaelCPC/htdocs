@@ -34,7 +34,7 @@
         \d => un dígito (0-9)
         \D => no digito
         \w => carácter alfanumérico
-        \W => no caracter alfanumérico
+        \W => no caracter alfanumérico (-)
         \s => espacio en blanco
         \S => no espacio en blanco
 
@@ -45,7 +45,7 @@
         ^ => empieza por
         $ => termina por
         [] => conjuntos de caracteres que puede coincidir con uno cualquiera de los caracteres dentro del conjunto
-        (?=...) => búsqueda antincipada; verifica que la condición de dentro de los paréntesis esté presente en algún lugar de la cadena
+        (?=...) => búsqueda anticipada; verifica que la condición de dentro de los paréntesis esté presente en algún lugar de la cadena
         (... | ... | ...) => define un grupo de opciones (19|20)
     */
     ?>     
