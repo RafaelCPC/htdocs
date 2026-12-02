@@ -91,7 +91,7 @@
                 $iban_error= "No se ha introducido un IBAN";
             } else {
                 $iban_error= "No se ha introducido un IBAN válido";
-                $tempIban =  strtoupper(preg_replace("/(^ES\d{2})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4}$)/", "$1 $2 $3 $4 $5 $6 ",$tempIban));
+                $tempIban =  strtoupper(preg_replace("/(^ES\d{2})\s?(\d{4})\s?(\d{4})\s?(\d{4})\s?(\d{4})\s?(\d{4}$)/", "$1 $2 $3 $4 $5 $6 ",$tempIban));
                 $resIban= (preg_match("/^ES\d{2}\s\d{4}\s\d{4}\s\d{4}\s\d{4}\s\d{4}$/", $tempIban));
             }
 
