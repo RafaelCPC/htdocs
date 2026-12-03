@@ -197,10 +197,30 @@
             }
         }
 
-    $autor = ""; $comen = "";
+    $autor = ""; $comen = ""; $errores6 = []; $autorBool = false; $comenBool = false;
+    $prohibidas = ["misogino", "heterofragil", "xenofobo"];
     if($_SERVER["REQUEST_METHOD"] == "POST") {
         if(isset($_POST["validaciones"]) && ($_POST["validaciones"] == "ej6")) {
-            
+            $autor = (depurar($_POST["autor"]) ?? "");
+            $comen = (depurar($_POST["comen"]) ?? "");
+
+            if($autor == "") $errores6 [] = "No se ha introducido un autor";
+            else {
+                $autorBool = preg_match("/^[a-zA-Z0-9 _]{3,30}$/", $autor);
+                if(!$autorBool) $errores6 [] = "No se ha introducido un autor correcto";
+            }
+
+            if($comen == "") $errores6 [] = "No se ha introducido un comentario";
+            else {
+                foreach ($prohibidas as $palabro) {
+                    $comen = preg_replace("/(" . strtoupper($palabro). "|". $palabro .")/", "*****", $comen);
+                }
+                $comen = preg_replace('/<[^>]*>/', '', $comen);
+                $comenBool = preg_match("/^[a-zA-Z0-9_.* ]{10,200}$/", $comen);
+                echo $comen;
+                echo $comenBool;
+                if(!$comenBool) $errores6 [] = "No se ha introducido un comentario válido";
+            }
         }
     }
         ?>
@@ -211,7 +231,7 @@
         <label for="autor">Autor: </label>
         <input type="text" name="autor" id="autor" value="<?= htmlspecialchars($autor) ?>"> <br> <br>
         <label for="comen">Comentario: </label> <br>
-        <textarea name="comen" id="comen" value="<?= htmlspecialchars($comen) ?>"></textarea>
+        <textarea name="comen" id="comen"><?= htmlspecialchars($comen) ?></textarea>
         <br> <br>
         <input type="submit" value="Enviar">
     </form>
@@ -219,7 +239,12 @@
     <?php  
         if($_SERVER["REQUEST_METHOD"] == "POST") {
             if(isset($_POST["validaciones"]) && ($_POST["validaciones"] == "ej6")) {
-            
+                if($autorBool && $comenBool) echo "<p> Autor: $autor </p> <p> Comentario: $comen </p>";
+                else {
+                    foreach ($errores6 as $error) {
+                        echo "<p> $error </p>";
+                    }
+                }
             }
         }
     ?>
